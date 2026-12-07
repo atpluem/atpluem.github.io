@@ -1,1366 +1,547 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Athispat's Portfolio</title>
+  <title>Athispat Phongampai · Software Engineer</title>
+  <meta name="description" content="Software engineer at BlueBox Technology building enterprise back-office apps (ASP.NET, Angular) and Apache Airflow pipelines for satellite data. M.S. research on HMM-based map matching for large-scale GPS data.">
+  <link rel="canonical" href="https://atpluem.github.io/">
+  <meta name="theme-color" content="#0B1622">
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
 
-  <!--
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/github.png" type="image/x-icon">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://atpluem.github.io/">
+  <meta property="og:title" content="Athispat Phongampai · Software Engineer">
+  <meta property="og:description" content="Software engineer at BlueBox Technology building enterprise back-office apps (ASP.NET, Angular) and Apache Airflow pipelines for satellite data. M.S. research on HMM-based map matching for large-scale GPS data.">
+  <meta property="og:image" content="https://atpluem.github.io/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Athispat Phongampai · Software Engineer">
+  <meta name="twitter:description" content="Software engineer at BlueBox Technology building enterprise back-office apps (ASP.NET, Angular) and Apache Airflow pipelines for satellite data. M.S. research on HMM-based map matching for large-scale GPS data.">
+  <meta name="twitter:image" content="https://atpluem.github.io/assets/images/og-image.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Athispat Phongampai", "jobTitle": "Software Engineer", "worksFor": {"@type": "Organization", "name": "BlueBox Technology"}, "url": "https://atpluem.github.io/", "email": "mailto:athispat.p@gmail.com", "sameAs": ["https://www.linkedin.com/in/athispat-p/", "https://github.com/atpluem"], "alumniOf": ["Sirindhorn International Institute of Technology, Thammasat University", "King Mongkut's University of Technology Thonburi"]}</script>
 
-  <!--
-    - custom css-link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!--
-    - google font link
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
-
 <body>
-
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/profile.png" alt="Athispat Phongampai" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Athispat Phongampai">Athispat Phongampai</h1>
-
-          <!-- <p class="title">Data scientist</p> -->
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:athispat.p@gmail.com" class="contact-link">athispat.p@gmail.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+66828247787" class="contact-link">+66 82 824 7787</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1982-06-23">June 9, 1999</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Bangkok, Thailand</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="http://www.facebook.com/pluem.phongampai" class="social-link" target="_blank">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="http://instagram.com/_u/p.athispat/" class="social-link" target="_blank">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Certifications</button>
-          </li>
-
-          <!-- <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li> -->
-
-        </ul>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#top" class="brand">atpluem<span>.github.io</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#experience" class="nav-link" data-nav="experience">Experience</a>
+        <a href="#research" class="nav-link" data-nav="research">Research</a>
+        <a href="#stack" class="nav-link" data-nav="stack">Stack</a>
+        <a href="#work" class="nav-link" data-nav="work">Projects</a>
+        <a href="#certs" class="nav-link" data-nav="certs">Certificates</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
       </nav>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" data-progress></div></div>
+  </header>
 
+  <main id="main">
+    <section id="top" class="container hero">
+      <div class="hero-text">
+        <img class="avatar" src="./assets/images/profile.png" alt="Portrait of Athispat Phongampai" width="88" height="88">
+        <p class="eyebrow">// software engineer @ BlueBox Technology · data &amp; geospatial</p>
+        <h1>Athispat Phongampai</h1>
+        <p class="lead">I build enterprise back-office apps with ASP.NET and Angular, and Airflow pipelines that process satellite weather data.</p>
+        <div class="actions">
+          <a href="#work" class="btn btn-primary">See my work</a>
+          <a href="https://www.linkedin.com/in/athispat-p/" class="btn" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+          <a href="https://github.com/atpluem" class="btn" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+        </div>
+      </div>
 
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            My name is Athispat Phongampai. I graduated with a Bachelor's Degree in Computer Engineering.
-          </p>
-
-          <p>
-            While studying in his senior year of university, I had some experience in the Data Science field.
-            I learned online courses involve Big Data through the practice of some tools, such as Hive, Presto, Kafka, and Flink 
-            by using Hortonworks Sandbox on Docker to simulate Big Data Environment. I had also taken the IBM Data Science course. 
-            This course gave me a lot of knowledge about Data Science, tools, methodologies, databases, analysis and visualization with Python, 
-            and Machine Learning. Moreover, I had some experience with the Power BI tool for analysis and visualization to find insight.
-          </p>
-          
-          <p>
-            Familiarity with data management tools,
-            including Pandas, Numpy, Scikit-learn, Matplotlib, and others.
-            I am experienced with statistical methods such as
-            regression, classification, and clustering using Keras, or PyTorch.
-            Additionally, I worked with JupyterLab on the Amazon Web Services platform (AWS)
-          </p>
-        </section>
-
-
-        <!--
-          - service
-        -->
-
-        <!-- <section class="service">
-
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="design icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web design</h4>
-
-                <p class="service-item-text">
-                  The most modern and high-quality design made at a professional level.
-                </p>
-              </div>
-
-            </li>
-
-            <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Web development</h4>
-
-                <p class="service-item-text">
-                  High-quality development of sites at the professional level.
-                </p>
-              </div>
-
-            </li> -->
-
-            <!-- <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Mobile apps</h4>
-
-                <p class="service-item-text">
-                  Professional development of applications for iOS and Android.
-                </p>
-              </div>
-
-            </li> -->
-
-            <!-- <li class="service-item">
-
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="camera icon" width="40">
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Photography</h4>
-
-                <p class="service-item-text">
-                  I make high-quality photos of any category at a professional level.
-                </p>
-              </div>
-
-            </li> -->
-
-          <!-- </ul>
-
-        </section> -->
-
-
-        <!--
-          - testimonials
-        -->
-
-        <section class="testimonials">
-
-          <h3 class="h3 testimonials-title">Testimonials</h3>
-
-          <ul class="testimonials-list has-scrollbar">
-
-            <li class="testimonials-item">
-              <div class="content-card" data-testimonials-item>
-
-                <figure class="testimonials-avatar-box">
-                  <img src="./assets/images/avatar-1.png" alt="Nithikorn Lertchanvuth" width="60" data-testimonials-avatar>
-                </figure>
-
-                <h4 class="h4 testimonials-item-title" data-testimonials-title>Nithikorn Lertchanvuth</h4>
-
-                <div class="testimonials-text" data-testimonials-text>
-                  <p>
-                    When I participated in the Krungsri bank internship program, 
-                    Nithikorn served as my mentor. Together, in the role of data scientists, 
-                    we identified the company's client cluster to be used in marketing strategy.
-                  </p>
-                </div>
-
-              </div>
-            </li>
-          </ul>
-
-        </section>
-
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img src="./assets/images/avatar-1.png" alt="Nithikorn Lertchanvuth" width="80" data-modal-img>
-              </figure>
-
-              <img src="./assets/images/icon-quote.svg" alt="quote icon">
-            </div>
-
-            <div class="modal-content">
-
-              <h4 class="h3 modal-title" data-modal-title>Nithikorn Lertchanvuth</h4>
-
-              <time datetime="2021-06-14">30 April, 2022</time>
-
-              <div data-modal-text>
-                <p>
-                  When I participated in the Krungsri bank internship program, 
-                  Nithikorn served as my mentor. Together, in the role of data scientists, 
-                  we identified the company's client cluster to be used in marketing strategy.
-                </p>
-              </div>
-
-            </div>
-
-          </section>
-
+      <div class="card hero-card" data-hero>
+        <div class="card-top">
+          <div class="seg" role="tablist" aria-label="Two sides of my work">
+            <button role="tab" class="seg-btn is-on" aria-selected="true" data-mode="dev">Software development</button>
+            <button role="tab" class="seg-btn" aria-selected="false" data-mode="de">Data engineering</button>
+          </div>
+          <span class="mono muted small" data-auto-label>auto-playing · hover to explore</span>
         </div>
 
+        <svg class="diagram" data-panel="dev" viewBox="0 0 560 360" role="img" aria-label="Layered web app: Angular UI, ASP.NET API, Entity Framework Core, SQL Server">
+          <line class="flow flow-req" x1="96" y1="40" x2="96" y2="320"/>
+          <line class="flow flow-res" x1="464" y1="320" x2="464" y2="40"/>
+          <text class="node-sub teal" x="96" y="26" text-anchor="middle">REQUEST ↓</text>
+          <text class="node-sub amber" x="464" y="26" text-anchor="middle">↑ RESPONSE</text>
+        <g class="node" data-dev="0" data-caption="UI: master-data screens for an enterprise back-office system, built with Angular and DevExtreme." tabindex="0" role="button" aria-label="Angular · DevExtreme">
+          <rect x="126" y="40" width="308" height="60" rx="12"/>
+          <text class="node-sub" x="146" y="62">UI</text>
+          <text class="node-label" x="146" y="84">Angular · DevExtreme</text>
+        </g>
+        <g class="node" data-dev="1" data-caption="API: ASP.NET services carry the business rules behind each master-data module." tabindex="0" role="button" aria-label="ASP.NET">
+          <rect x="126" y="112" width="308" height="60" rx="12"/>
+          <text class="node-sub" x="146" y="134">API</text>
+          <text class="node-label" x="146" y="156">ASP.NET</text>
+        </g>
+        <g class="node" data-dev="2" data-caption="Data access: Entity Framework Core maps the domain model to the database." tabindex="0" role="button" aria-label="Entity Framework Core">
+          <rect x="126" y="184" width="308" height="60" rx="12"/>
+          <text class="node-sub" x="146" y="206">DATA ACCESS</text>
+          <text class="node-label" x="146" y="228">Entity Framework Core</text>
+        </g>
+        <g class="node" data-dev="3" data-caption="Storage: SQL Server, with code managed on GitLab." tabindex="0" role="button" aria-label="SQL Server">
+          <rect x="126" y="256" width="308" height="60" rx="12"/>
+          <text class="node-sub" x="146" y="278">DATABASE</text>
+          <text class="node-label" x="146" y="300">SQL Server</text>
+        </g>
+        </svg>
 
-        <!--
-          - clients
-        -->
+        <svg class="diagram" data-panel="de" hidden viewBox="0 0 560 360" role="img" aria-label="Data pipeline: Himawari and GSMaP satellite data through Apache Airflow into solar irradiance, surface temperature and rainfall data">
+        <path class="link" data-src="0" d="M160 100 C 190 100, 190 180, 214 180"/>
+        <path class="link" data-src="1" d="M160 260 C 190 260, 190 180, 214 180"/>
+        <path class="link" data-out="0" d="M346 180 C 372 180, 372 60, 400 60"/>
+        <path class="link" data-out="1" d="M346 180 C 372 180, 372 180, 400 180"/>
+        <path class="link" data-out="2" d="M346 180 C 372 180, 372 300, 400 300"/>
+          <rect class="hub" x="214" y="128" width="132" height="104" rx="16"/>
+          <text class="node-sub teal" x="280" y="166" text-anchor="middle">PIPELINES</text>
+          <text class="node-label" x="280" y="188" text-anchor="middle">Apache Airflow</text>
+          <text class="hub-sub" x="280" y="208" text-anchor="middle">Python · Docker · Linux</text>
+        <g class="node" data-de="0" data-src-node="0" tabindex="0" role="button" aria-label="Himawari">
+          <rect x="20" y="72" width="140" height="56" rx="12"/>
+          <text class="node-label" x="34" y="96">Himawari</text>
+          <text class="node-sub" x="34" y="114">SATELLITE</text>
+        </g>
+        <g class="node" data-de="2" data-src-node="1" tabindex="0" role="button" aria-label="GSMaP">
+          <rect x="20" y="232" width="140" height="56" rx="12"/>
+          <text class="node-label" x="34" y="256">GSMaP</text>
+          <text class="node-sub" x="34" y="274">SATELLITE</text>
+        </g>
+        <g class="node node-out" data-de="0" data-src-of="0" data-caption="Himawari satellite data → Apache Airflow pipeline (Python, Docker, Linux) → solar irradiance data." tabindex="0" role="button" aria-label="Solar irradiance">
+          <rect x="400" y="32" width="140" height="56" rx="12"/>
+          <text class="node-label" x="414" y="56">Solar irradiance</text>
+          <text class="node-sub" x="414" y="74">DATASET</text>
+        </g>
+        <g class="node node-out" data-de="1" data-src-of="0" data-caption="Himawari satellite data → Apache Airflow pipeline (Python, Docker, Linux) → surface temperature data." tabindex="0" role="button" aria-label="Surface temp.">
+          <rect x="400" y="152" width="140" height="56" rx="12"/>
+          <text class="node-label" x="414" y="176">Surface temp.</text>
+          <text class="node-sub" x="414" y="194">DATASET</text>
+        </g>
+        <g class="node node-out" data-de="2" data-src-of="1" data-caption="GSMaP satellite data → Apache Airflow pipeline (Python, Docker, Linux) → rainfall data." tabindex="0" role="button" aria-label="Rainfall">
+          <rect x="400" y="272" width="140" height="56" rx="12"/>
+          <text class="node-label" x="414" y="296">Rainfall</text>
+          <text class="node-sub" x="414" y="314">DATASET</text>
+        </g>
+        </svg>
 
-        <!-- <section class="clients">
+        <p class="caption" data-hero-caption aria-live="polite">UI: master-data screens for an enterprise back-office system, built with Angular and DevExtreme.</p>
+      </div>
+    </section>
 
-          <h3 class="h3 clients-title">Clients </h3>
+    <section class="container stats" aria-label="At a glance">
+      <div class="card stat lift"><span class="stat-num">2</span><span>publications on GPS trajectory analysis</span></div>
+      <div class="card stat lift"><span class="stat-num">10M+</span><span>rows cleaned for one customer segmentation</span></div>
+      <div class="card stat lift"><span class="stat-num">6</span><span>organizations, public and private sector</span></div>
+      <div class="card stat lift"><span class="stat-num">9</span><span>certificates in data, cloud &amp; big data</span></div>
+    </section>
 
-          <ul class="clients-list has-scrollbar">
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-2-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-3-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-4-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-5-color.png" alt="client logo">
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-6-color.png" alt="client logo">
-              </a>
-            </li>
-
-          </ul>
-
-        </section> -->
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+    <section id="experience" class="container section">
+      <div class="section-head">
+        <div><p class="kicker">01 / route so far</p><h2>Experience &amp; education</h2></div>
+        <div class="seg" role="group" aria-label="Filter timeline">
+          <button class="seg-btn is-on" aria-pressed="true" data-rfilter="all">All</button>
+          <button class="seg-btn" aria-pressed="false" data-rfilter="work">Work</button>
+          <button class="seg-btn" aria-pressed="false" data-rfilter="edu">Education</button>
+        </div>
+      </div>
+      <div class="tl">
+        <ol class="tl-list">
+          <li class="tl-item is-on" data-kind="work">
+            <button class="tl-btn" aria-expanded="true">
+              <span class="tl-meta"><span class="mono">Aug 2026 – Present</span><span class="mono muted xs">WORK</span></span>
+              <span class="tl-title">Software Engineer</span>
+              <span class="tl-org">BlueBox Technology</span>
+            </button>
+            <div class="tl-body">
+              <p class="mono amber small">Aug 2026 – Present</p>
+              <h3>Software Engineer</h3>
+              <p class="teal">BlueBox Technology</p>
+              <ul class="points"><li>Develop master data modules for an enterprise back-office system using Angular, DevExtreme, ASP.NET and Entity Framework Core with SQL Server.</li><li>Build Apache Airflow pipelines in Python and Docker to process Himawari and GSMaP satellite data (solar irradiance, surface temperature, rainfall).</li><li>Use GitLab for version control and collaboration.</li></ul>
+              <div class="tags"><span class="tag">Angular</span><span class="tag">DevExtreme</span><span class="tag">ASP.NET</span><span class="tag">EF Core</span><span class="tag">SQL Server</span><span class="tag">Airflow</span><span class="tag">Python</span><span class="tag">Docker</span><span class="tag">GitLab</span></div>
             </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Bachelor of Computer Engineering</h4>
-
-              <span>2018 — 2022</span>
-
-              <p class="timeline-text">
-                King Mongkut’s University of Technology Thonburi (KMUTT), Bangkok
-              </p>
-              <p class="timeline-text">
-                Cumulative GPA: 3.51/4.00
-              </p>
-              <p class="timeline-text">
-                TOEIC Score: 815
-              </p>
-
-            </li>
-
-            <!-- <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">New york academy of art</h4>
-
-              <span>2006 — 2007</span>
-
-              <p class="timeline-text">
-                Ratione voluptatem sequi nesciunt, facere quisquams facere menda ossimus, omnis voluptas assumenda est
-                omnis..
-              </p>
-
-            </li> -->
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+          </li>
+          <li class="tl-item" data-kind="edu">
+            <button class="tl-btn" aria-expanded="false">
+              <span class="tl-meta"><span class="mono">Aug 2024 – Jul 2026</span><span class="mono muted xs">EDUCATION</span></span>
+              <span class="tl-title">M.S. Engineering &amp; Technology</span>
+              <span class="tl-org">Sirindhorn International Institute of Technology (SIIT), Thammasat University</span>
+            </button>
+            <div class="tl-body">
+              <p class="mono amber small">Aug 2024 – Jul 2026</p>
+              <h3>M.S. Engineering &amp; Technology</h3>
+              <p class="teal">Sirindhorn International Institute of Technology (SIIT), Thammasat University</p>
+              <ul class="points"><li>Research: HMM-based map matching and route interpolation on national-scale taxi probe data.</li></ul>
+              <div class="tags"><span class="tag">HMM</span><span class="tag">Map matching</span><span class="tag">Apache Spark</span></div>
             </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Sirindhorn International Institute of Technology (SIIT) | Data Analyst - Contract</h4>
-
-              <span>Nov 2023 - Jul 2024</span>
-
-              <p class="timeline-text">
-                • Developed a trip construction algorithm using location information from a telecom provider to analyze user behavior. 
-                The trips were divided into 2 segments: STAY (a user is stationary) and MOVE (a user is moving).
-              </p>
-              <p class="timeline-text">
-                • Finding related population movement between different regions through an Origin-Destination analysis using the sequential STAY locations combined with Thailand census data.
-              </p>
-              <p class="timeline-text">
-                • Apache Spark was used to work with large customer data by customizing user-defined functions (UDF).
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">PERCEPTRA | Research Assistant</h4>
-
-              <span>Jan 2023 - May 2023</span>
-
-              <p class="timeline-text">
-                • Generating high-quality data annotation by using CVAT, an annotation tool, for
-                medical images, which are used in training the machine learning models.
-              </p>
-              <p class="timeline-text">
-                • Analyze the models’ results using sensitivity and specificity for evaluation and
-                improve that model.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">BANK OF AYUDHYA | Data scientist - Internship</h4>
-
-              <span>Jan 2022 - Apr 2022</span>
-
-              <p class="timeline-text">
-                • Clustering debit card users based on the behavior observed by transforming
-                the data into an RFM model and feeding it into a K-mean clustering algorithm.
-                The elbow approach is also used to find the optimal amount of clusters.
-              </p>
-              <p class="timeline-text">
-                • Cleaned and consolidated data over 10 million rows from various tables before
-                being used to explore the insight for solving the business issue.
-              </p>
-              <p class="timeline-text">
-                • Using the Association Rule technique to find the correlation, offering
-                recommendations to the bank customers who do not currently have debit cards
-                but are likely to do so.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">SIAM CEMENT GROUP | IP Management Assistant - Internship</h4>
-
-              <span>Jun 2021 - Jul 2021</span>
-
-              <p class="timeline-text">
-                • Study and comprehend intellectual property law.
-              </p>
-              <p class="timeline-text">
-                • The patents of related technologies were examined and comprehended, then
-                summarized to the SCG’s research team.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">TRUE CORPORATION | In-house Web Developer - Internship</h4>
-
-              <span>Jun 2020 - Jul 2020</span>
-
-              <p class="timeline-text">
-                • Collaborate with the team to develop the second phase of the internal web
-                application used in the project pipeline process of employees.
-              </p>
-              <p class="timeline-text">
-                • Java is utilized heavily in the development process, with HTML, JavaScript, and
-                SQL.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="skill">
-
-          <h3 class="h3 skills-title">My skills</h3>
-          
-          <p class="skill-sub">Python</p>
-          <p class="skill-sub">C</p>
-          <p class="skill-sub">SQL</p>
-          <p class="skill-sub">R</p>
-        
-          <!-- <ul class="skills-list content-card">
-
-            <li class="skills-item">
+          </li>
+          <li class="tl-item" data-kind="work">
+            <button class="tl-btn" aria-expanded="false">
+              <span class="tl-meta"><span class="mono">Nov 2023 – Jul 2024</span><span class="mono muted xs">WORK</span></span>
+              <span class="tl-title">Data Analyst</span>
+              <span class="tl-org">Sirindhorn International Institute of Technology (SIIT), Thammasat University</span>
+            </button>
+            <div class="tl-body">
+              <p class="mono amber small">Nov 2023 – Jul 2024</p>
+              <h3>Data Analyst</h3>
+              <p class="teal">Sirindhorn International Institute of Technology (SIIT), Thammasat University</p>
+              <ul class="points"><li>Developed a trip construction algorithm using telecom location data to analyze user behavior, splitting trips into STAY (stationary) and MOVE (moving) segments.</li><li>Found population movement between regions through origin-destination analysis of sequential STAY locations combined with Thailand census data.</li><li>Processed large customer data on Apache Spark with custom user-defined functions (UDFs).</li></ul>
+              <div class="tags"><span class="tag">Apache Spark</span><span class="tag">UDFs</span><span class="tag">O-D analysis</span></div>
+            </div>
+          </li>
+          <li class="tl-item" data-kind="work">
+            <button class="tl-btn" aria-expanded="false">
+              <span class="tl-meta"><span class="mono">Jan 2023 – May 2023</span><span class="mono muted xs">WORK</span></span>
+              <span class="tl-title">Research Assistant</span>
+              <span class="tl-org">Perceptra</span>
+            </button>
+            <div class="tl-body">
+              <p class="mono amber small">Jan 2023 – May 2023</p>
+              <h3>Research Assistant</h3>
+              <p class="teal">Perceptra</p>
+              <ul class="points"><li>Generated high-quality annotations of medical images with CVAT for training machine learning models.</li><li>Analyzed model results using sensitivity and specificity to evaluate and improve the model.</li></ul>
+              <div class="tags"><span class="tag">CVAT</span><span class="tag">Model evaluation</span></div>
+            </div>
+          </li>
+          <li class="tl-item" data-kind="work">
+            <button class="tl-btn" aria-expanded="false">
+              <span class="tl-meta"><span class="mono">Jan 2022 – Apr 2022</span><span class="mono muted xs">WORK</span></span>
+              <span class="tl-title">Data Scientist Intern</span>
+              <span class="tl-org">Krungsri (Bank of Ayudhya)</span>
+            </button>
+            <div class="tl-body">
+              <p class="mono amber small">Jan 2022 – Apr 2022</p>
+              <h3>Data Scientist Intern</h3>
+              <p class="teal">Krungsri (Bank of Ayudhya)</p>
+              <ul class="points"><li>Clustered debit-card users by behavior: transformed data into an RFM model, applied K-means, and chose the cluster count with the elbow method.</li><li>Cleaned and consolidated over 10 million rows from various tables before exploring insights for the business problem.</li><li>Used association rules to recommend debit cards to customers likely to want one.</li></ul>
+              <div class="tags"><span class="tag">RFM</span><span class="tag">K-means</span><span class="tag">Association rules</span></div>
+            </div>
+          </li>
+          <li class="tl-item" data-kind="work">
+            <button class="tl-btn" aria-expanded="false">
+              <span class="tl-meta"><span class="mono">Jun 2021 – Jul 2021</span><span class="mono muted xs">WORK</span></span>
+              <span class="tl-title">Intellectual Property Engineer</span>
+              <span class="tl-org">SCG</span>
+            </button>
+            <div class="tl-body">
+              <p class="mono amber small">Jun 2021 – Jul 2021</p>
+              <h3>Intellectual Property Engineer</h3>
+              <p class="teal">SCG</p>
+              <ul class="points"><li>Studied intellectual property law.</li><li>Examined and summarized related technology patents for the SCG research team.</li></ul>
               
-              <div class="title-wrapper">
-                <h5 class="h5">Web design</h5>
-                <data value="80">80%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 80%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Graphic design</h5>
-                <data value="70">70%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 70%;"></div>
-              </div>
-
-            </li>
-
-            <li class="skills-item">
-
-              <div class="title-wrapper">
-                <h5 class="h5">Branding</h5>
-                <data value="90">90%</data>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%;"></div>
-              </div>
-
-            </li>
-
-          </ul> -->
-
-        </section>
-
-      </article>
-
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Data engineering</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Data science</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Algorithm design</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Web development</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Business Intelligence</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Data engineering</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Data science</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Algorithm design</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Web development</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Business Intelligence</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item  active" data-filter-item data-category="data engineering">
-              <a href="https://github.com/atpluem/spotify-data-pipeline" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://raw.githubusercontent.com/atpluem/spotify-data-pipeline/main/images/spotify-etl.png" alt="data engineering" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Spotify data pipeline</h3>
-
-                <p class="project-category">Data engineering</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="data engineering">
-              <a href="https://github.com/atpluem/realtime-data-streaming" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://raw.githubusercontent.com/atpluem/realtime-data-streaming/main/images/Real-time-data-stream.png" alt="data engineering" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Realtime data streaming</h3>
-
-                <p class="project-category">Data engineering</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="data science">
-              <a href="https://github.com/atpluem/labs" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/jupyterwithr.png" alt="data science" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">A collection of data science works</h3>
-
-                <p class="project-category">Data science</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="data science">
-              <a href="https://github.com/atpluem/disaster-tweets" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-disaster-tweet.png" alt="data science" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Disaster tweet prediction</h3>
-
-                <p class="project-category">Data science</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="algorithm design">
-              <a href="https://github.com/atpluem/lcmocap" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-lcmocap.png" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">AUTOMATIC HUMAN POSE RETARGETING ALGORITHM FOR MOTION CAPTURE SYSTEM</h3>
-
-                <p class="project-category">Algorithm design</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://github.com/atpluem/parliament-meeting" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-parliament.png" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">parliament meeting</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="web development">
-              <a href="https://github.com/atpluem/Palmsky" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-palmsky.png" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">palmsky's online book store</h3>
-
-                <p class="project-category">Web development</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="business intelligence">
-              <a href="https://github.com/atpluem/labs/tree/main/powerbi" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/BI-Banex cycles.PNG" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Banex Cycles</h3>
-
-                <p class="project-category">Business Intelligence</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="business intelligence">
-              <a href="https://github.com/atpluem/labs/tree/main/powerbi" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/BI-RFM segmentation.PNG" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">RFM segmentation</h3>
-
-                <p class="project-category">Business Intelligence</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="business intelligence">
-              <a href="https://github.com/atpluem/labs/tree/main/powerbi" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/BI-CLV dashboard.PNG" alt="finance" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">CLV Dashboard</h3>
-
-                <p class="project-category">Business Intelligence</p>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-      <!--
-        - #Certifications
-      -->
-
-
-      <article class="certifications" data-page="certifications">
-
-        <header>
-          <h2 class="h2 article-title">Certifications</h2>
-        </header>
-
-        <section class="projects">
-
-          <ul class="filter-list">
-
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Coursera</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Udemy</button>
-            </li>
-
-          </ul>
-
-          <div class="filter-select-box">
-
-            <button class="filter-select" data-select>
-
-              <div class="select-value" data-selecct-value>Select category</div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-
-            </button>
-
-            <ul class="select-list">
-
-              <li class="select-item">
-                <button data-select-item>All</button>
-              </li>
-
-              <li class="filter-item">
-                <button data-filter-btn>Coursera</button>
-              </li>
-  
-              <li class="filter-item">
-                <button data-filter-btn>Udemy</button>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <ul class="project-list">
-
-            <li class="project-item  active" data-filter-item data-category="coursera">
-              <a href="https://coursera.org/verify/professional-cert/TY93D9DR6FC9" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~TY93D9DR6FC9/CERTIFICATE_LANDING_PAGE~TY93D9DR6FC9.jpeg" alt="coursera" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Google Advanced Data Analytics</h3>
-
-                <p class="project-category">Coursera</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="coursera">
-              <a href="https://coursera.org/verify/professional-cert/SR2X8CLFGWLN" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~SR2X8CLFGWLN/CERTIFICATE_LANDING_PAGE~SR2X8CLFGWLN.jpeg" alt="coursera" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">IBM Data Science</h3>
-
-                <p class="project-category">Coursera</p>
-
-              </a>
-            </li>
-            
-            <li class="project-item  active" data-filter-item data-category="coursera">
-              <a href="http://www.coursera.org/verify/DNTF9G4G4PR6" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~DNTF9G4G4PR6/CERTIFICATE_LANDING_PAGE~DNTF9G4G4PR6.jpeg" alt="coursera" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Introduction to Big Data</h3>
-
-                <p class="project-category">Coursera</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="coursera">
-              <a href="http://www.coursera.org/verify/6NQ4ULBCMWRM" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://s3.amazonaws.com/coursera_assets/meta_images/generated/CERTIFICATE_LANDING_PAGE/CERTIFICATE_LANDING_PAGE~6NQ4ULBCMWRM/CERTIFICATE_LANDING_PAGE~6NQ4ULBCMWRM.jpeg" alt="coursera" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Neural Networks and Deep Learning</h3>
-
-                <p class="project-category">Coursera</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="udemy">
-              <a href="https://ude.my/UC-34b52d7d-78b4-4343-8334-5a6289c200d4" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://udemy-certificate.s3.amazonaws.com/image/UC-34b52d7d-78b4-4343-8334-5a6289c200d4.jpg?v=1673581305000" alt="udemy" loading="lazy">
-                </figure>
-
-                <h3 class="project-title">Machine Learning, Data Science and Deep Learning with Python</h3>
-
-                <p class="project-category">Udemy</p>
-
-              </a>
-            </li>
-
-            <li class="project-item  active" data-filter-item data-category="udemy">
-              <a href="https://ude.my/UC-dfdba030-a3c7-4c6f-833b-8c9a2b6ccc8d/" target="_blank">
-
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="https://udemy-certificate.s3.amazonaws.com/image/UC-dfdba030-a3c7-4c6f-833b-8c9a2b6ccc8d.jpg?v=1684482822000" alt="udemy" loading="lazy">
-                </figure>
-
-                <h3 class="project-title"> Taming Big Data with Apache Spark and Python - Hands On!</h3>
-
-                <p class="project-category">Udemy</p>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-      <!--
-        - #BLOG
-      -->
-
-      <!-- <article class="blog" data-page="blog">
-
-        <header>
-          <h2 class="h2 article-title">Blog</h2>
-        </header>
-
-        <section class="blog-posts">
-
-          <ul class="blog-posts-list">
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-1.jpg" alt="Design conferences in 2022" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design conferences in 2022</h3>
-
-                  <p class="blog-text">
-                    Veritatis et quasi architecto beatae vitae dicta sunt, explicabo.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-2.jpg" alt="Best fonts every designer" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Best fonts every designer</h3>
-
-                  <p class="blog-text">
-                    Sed ut perspiciatis, nam libero tempore, cum soluta nobis est eligendi.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-3.jpg" alt="Design digest #80" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #80</h3>
-
-                  <p class="blog-text">
-                    Excepteur sint occaecat cupidatat no proident, quis nostrum exercitationem ullam corporis suscipit.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-4.jpg" alt="UI interactions of the week" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">UI interactions of the week</h3>
-
-                  <p class="blog-text">
-                    Enim ad minim veniam, consectetur adipiscing elit, quis nostrud exercitation ullamco laboris nisi.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-5.jpg" alt="The forgotten art of spacing" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">The forgotten art of spacing</h3>
-
-                  <p class="blog-text">
-                    Maxime placeat, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="#">
-
-                <figure class="blog-banner-box">
-                  <img src="./assets/images/blog-6.jpg" alt="Design digest #79" loading="lazy">
-                </figure>
-
-                <div class="blog-content">
-
-                  <div class="blog-meta">
-                    <p class="blog-category">Design</p>
-
-                    <span class="dot"></span>
-
-                    <time datetime="2022-02-23">Fab 23, 2022</time>
-                  </div>
-
-                  <h3 class="h3 blog-item-title">Design digest #79</h3>
-
-                  <p class="blog-text">
-                    Optio cumque nihil impedit uo minus quod maxime placeat, velit esse cillum.
-                  </p>
-
-                </div>
-
-              </a>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article> -->
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <!-- <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed/v1/place?q=place_id:ChIJtU0mrdh-HTERCEbQCZPiFUw&key=AIzaSyAq1vmsF7L0mzua9V_SV9OXxGbcyuN12RE"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
             </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
+          </li>
+          <li class="tl-item" data-kind="work">
+            <button class="tl-btn" aria-expanded="false">
+              <span class="tl-meta"><span class="mono">Jun 2020 – Jul 2020</span><span class="mono muted xs">WORK</span></span>
+              <span class="tl-title">Back-Office Delivery</span>
+              <span class="tl-org">True Corporation</span>
             </button>
+            <div class="tl-body">
+              <p class="mono amber small">Jun 2020 – Jul 2020</p>
+              <h3>Back-Office Delivery</h3>
+              <p class="teal">True Corporation</p>
+              <ul class="points"><li>Developed the second phase of an internal web application used in the project pipeline process for employees.</li><li>Built with Java, HTML, JavaScript and SQL.</li></ul>
+              <div class="tags"><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">SQL</span></div>
+            </div>
+          </li>
+          <li class="tl-item" data-kind="edu">
+            <button class="tl-btn" aria-expanded="false">
+              <span class="tl-meta"><span class="mono">2018 – 2022</span><span class="mono muted xs">EDUCATION</span></span>
+              <span class="tl-title">B.Eng. Computer Engineering</span>
+              <span class="tl-org">King Mongkut&#x27;s University of Technology Thonburi (KMUTT)</span>
+            </button>
+            <div class="tl-body">
+              <p class="mono amber small">2018 – 2022</p>
+              <h3>B.Eng. Computer Engineering</h3>
+              <p class="teal">King Mongkut&#x27;s University of Technology Thonburi (KMUTT)</p>
+              <ul class="points"><li>GPA 3.51 / 4.00.</li></ul>
+              
+            </div>
+          </li>
+        </ol>
+        <div class="card tl-panel" data-tl-panel aria-live="polite"></div>
+      </div>
+    </section>
 
-          </form>
+    <section id="research" class="container section">
+      <div class="section-head">
+        <div><p class="kicker">02 / research</p><h2>Map matching at national scale</h2></div>
+      </div>
+      <p class="section-lead">My M.S. research at SIIT matches large-scale taxi GPS trajectories to the real road network with Hidden Markov Models, then turns them into trips and travel patterns. Try the demo below.</p>
+      <div class="research-row">
+        <div class="card demo">
+          <div class="card-top">
+            <span class="mono muted small">LIVE DEMO · map matching</span>
+            <div class="seg" role="group" aria-label="Demo view">
+              <button class="seg-btn is-on" aria-pressed="true" data-demo="raw">Raw GPS</button>
+              <button class="seg-btn" aria-pressed="false" data-demo="matched">Map-matched</button>
+            </div>
+          </div>
+          <svg class="map" data-map viewBox="0 0 600 400" role="img" aria-label="Interactive demo: GPS points snapping to the nearest road">
+            <path class="grid" d="M0 50H600M0 100H600M0 150H600M0 200H600M0 250H600M0 300H600M0 350H600M50 0V400M100 0V400M150 0V400M200 0V400M250 0V400M300 0V400M350 0V400M400 0V400M450 0V400M500 0V400M550 0V400"/>
+          <polyline class="road" points="20,330 140,300 260,250 360,230 470,170 580,110"/>
+          <polyline class="road" points="60,50 150,130 260,250 330,330 400,390"/>
+          <polyline class="road" points="360,230 420,300 520,330 590,345"/>
+          <polyline class="road" points="150,130 300,105 470,170"/>
+            <polyline class="matched-path" data-matched-path points="20,330 140,300 260,250 360,230 470,170 580,110"/>
+            <g data-points></g>
+            <g class="probe" data-probe hidden>
+              <line data-probe-line/>
+              <circle class="probe-raw" r="8" data-probe-raw/>
+              <circle class="probe-snap" r="7" data-probe-snap/>
+              <text class="probe-label" data-probe-label></text>
+            </g>
+          </svg>
+          <p class="muted small">Illustrative demo: point at the map (or drag on touch) and the amber probe snaps to the nearest road. Toggle to see the whole trace matched.</p>
+        </div>
+        <div class="papers">
+        <a class="card paper lift" href="https://ieeexplore.ieee.org/document/11443245" target="_blank" rel="noopener">
+          <span class="mono amber small">PAPER · IEEE Access · 2026</span>
+          <span class="paper-title">Scalable HMM-Based Map Matching With Adaptive Path-Length Caching and Grid-Based Evaluation: A National-Scale Study on Taxi Probe Data in Thailand</span>
+          <span class="muted small">DOI 10.1109/ACCESS.2026.3675848 · Read paper <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card paper lift" href="https://ijg.journals.publicknowledgeproject.org/index.php/journal/article/view/3783" target="_blank" rel="noopener">
+          <span class="mono amber small">PAPER · International Journal of Geoinformatics · 2025</span>
+          <span class="paper-title">Development of Large-scale Trip Analysis Toolkits for Vehicle-based GPS Trajectories using Apache Spark and Open Data: A Case Study of Taxis in Bangkok, Thailand</span>
+          <span class="muted small">Vol. 21, Issue 1, pp. 1–14 · Read paper <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        </div>
+      </div>
+      <h3 class="sub-h">How the research pipeline works</h3>
+      <div class="stages">
+        <button class="stage" data-stage="0" data-desc="Vehicle GPS trajectories are processed with Apache Spark, distributing tasks across a Hadoop cluster." data-name="Distribute">
+          <span class="mono xs stage-num">01</span>
+          <span class="stage-name">Distribute</span>
+          <span class="muted small">Spark · Hadoop</span>
+        </button>
+        <button class="stage is-on" data-stage="1" data-desc="Match noisy GPS points to the road network with an HMM, using adaptive path-length caching and grid-based evaluation." data-name="Map-match">
+          <span class="mono xs stage-num">02</span>
+          <span class="stage-name">Map-match</span>
+          <span class="muted small">HMM</span>
+        </button>
+        <button class="stage" data-stage="2" data-desc="Reconstruct trips based on their type of mobility." data-name="Trips">
+          <span class="mono xs stage-num">03</span>
+          <span class="stage-name">Trips</span>
+          <span class="muted small">Mobility type</span>
+        </button>
+        <button class="stage" data-stage="3" data-desc="Map trip locations with open data such as administrative boundaries and points of interest." data-name="Enrich">
+          <span class="mono xs stage-num">04</span>
+          <span class="stage-name">Enrich</span>
+          <span class="muted small">Open data</span>
+        </button>
+        <button class="stage" data-stage="4" data-desc="Trip statistics, origin–destination analysis and hotspot identification, verified on real-world Bangkok taxi data." data-name="Insight">
+          <span class="mono xs stage-num">05</span>
+          <span class="stage-name">Insight</span>
+          <span class="muted small">O-D · hotspots</span>
+        </button>
+      </div>
+      <div class="card stage-detail" aria-live="polite">
+        <span class="stage-detail-name" data-stage-name>Map-match</span>
+        <span data-stage-desc>Match noisy GPS points to the road network with an HMM, using adaptive path-length caching and grid-based evaluation.</span>
+      </div>
+    </section>
 
-        </section>
+    <section id="stack" class="container section">
+      <div class="section-head">
+        <div><p class="kicker">03 / stack</p><h2>The layers I build on</h2></div>
+      </div>
+      <div class="layers">
+        <div class="layer is-on" data-layer>
+          <span class="layer-name mono">APPLICATIONS</span>
+          <div class="chips"><span class="chip">ASP.NET</span><span class="chip">EF Core</span><span class="chip">Angular</span><span class="chip">DevExtreme</span><span class="chip">SQL Server</span></div>
+        </div>
+        <div class="layer" data-layer>
+          <span class="layer-name mono">ORCHESTRATION</span>
+          <div class="chips"><span class="chip">Apache Airflow</span><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">GitLab</span></div>
+        </div>
+        <div class="layer" data-layer>
+          <span class="layer-name mono">PLATFORM</span>
+          <div class="chips"><span class="chip">Apache Ambari</span><span class="chip">AWS</span></div>
+        </div>
+        <div class="layer" data-layer>
+          <span class="layer-name mono">PROCESSING</span>
+          <div class="chips"><span class="chip">PySpark</span><span class="chip">Spark SQL</span><span class="chip">Hive</span><span class="chip">SQL</span></div>
+        </div>
+        <div class="layer" data-layer>
+          <span class="layer-name mono">STREAMING</span>
+          <div class="chips"><span class="chip">Kafka</span><span class="chip">Spark Streaming</span></div>
+        </div>
+        <div class="layer" data-layer>
+          <span class="layer-name mono">ANALYSIS &amp; ML</span>
+          <div class="chips"><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">Power BI</span></div>
+        </div>
+        <div class="layer" data-layer>
+          <span class="layer-name mono">METHODS</span>
+          <div class="chips"><span class="chip">Hidden Markov Models</span><span class="chip">Map matching</span><span class="chip">Clustering</span></div>
+        </div>
+      </div>
+    </section>
 
-      </article> -->
+    <section id="work" class="container section">
+      <div class="section-head">
+        <div><p class="kicker">04 / projects</p><h2>Selected work</h2></div>
+      </div>
+      <div class="pills" role="group" aria-label="Filter projects">
+          <button class="pill is-on" aria-pressed="true" data-filter="All">All</button>
+          <button class="pill" aria-pressed="false" data-filter="Data engineering">Data engineering</button>
+          <button class="pill" aria-pressed="false" data-filter="Data science">Data science</button>
+          <button class="pill" aria-pressed="false" data-filter="Algorithm design">Algorithm design</button>
+          <button class="pill" aria-pressed="false" data-filter="Web development">Web development</button>
+          <button class="pill" aria-pressed="false" data-filter="Business Intelligence">Business Intelligence</button>
+      </div>
+      <div class="projects" data-projects>
+        <a class="card project lift" href="https://github.com/atpluem/spotify-data-pipeline" target="_blank" rel="noopener" data-cat="Data engineering" data-i="0">
+          <figure class="project-fig"><img src="https://raw.githubusercontent.com/atpluem/spotify-data-pipeline/main/images/spotify-etl.png" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">Spotify data pipeline</span><span class="mono teal xs">Data engineering</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/realtime-data-streaming" target="_blank" rel="noopener" data-cat="Data engineering" data-i="1">
+          <figure class="project-fig"><img src="https://raw.githubusercontent.com/atpluem/realtime-data-streaming/main/images/Real-time-data-stream.png" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">Realtime data streaming</span><span class="mono teal xs">Data engineering</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/labs" target="_blank" rel="noopener" data-cat="Data science" data-i="2">
+          <figure class="project-fig"><img src="./assets/images/jupyterwithr.png" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">A collection of data science works</span><span class="mono teal xs">Data science</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/disaster-tweets" target="_blank" rel="noopener" data-cat="Data science" data-i="3">
+          <figure class="project-fig"><img src="./assets/images/project-disaster-tweet.png" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">Disaster tweet prediction</span><span class="mono teal xs">Data science</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/lcmocap" target="_blank" rel="noopener" data-cat="Algorithm design" data-i="4">
+          <figure class="project-fig"><img src="./assets/images/project-lcmocap.png" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">Automatic human pose retargeting algorithm for motion capture</span><span class="mono teal xs">Algorithm design</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/parliament-meeting" target="_blank" rel="noopener" data-cat="Web development" data-i="5">
+          <figure class="project-fig"><img src="./assets/images/project-parliament.png" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">Parliament meeting</span><span class="mono teal xs">Web development</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/Palmsky" target="_blank" rel="noopener" data-cat="Web development" data-i="6">
+          <figure class="project-fig"><img src="./assets/images/project-palmsky.png" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">Palmsky&#x27;s online book store</span><span class="mono teal xs">Web development</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/labs/tree/main/powerbi" target="_blank" rel="noopener" data-cat="Business Intelligence" data-i="7">
+          <figure class="project-fig"><img src="./assets/images/BI-Banex cycles.PNG" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">Banex Cycles</span><span class="mono teal xs">Business Intelligence</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/labs/tree/main/powerbi" target="_blank" rel="noopener" data-cat="Business Intelligence" data-i="8">
+          <figure class="project-fig"><img src="./assets/images/BI-RFM segmentation.PNG" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">RFM segmentation</span><span class="mono teal xs">Business Intelligence</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/labs/tree/main/powerbi" target="_blank" rel="noopener" data-cat="Business Intelligence" data-i="9">
+          <figure class="project-fig"><img src="./assets/images/BI-CLV dashboard.PNG" alt="" loading="lazy"></figure>
+          <div class="project-body"><span class="project-name">CLV dashboard</span><span class="mono teal xs">Business Intelligence</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/formula1" target="_blank" rel="noopener" data-cat="Data engineering" data-i="10">
+          <figure class="project-fig"><div class="cover" aria-hidden="true"><span class="cover-mono">F1</span><span class="cover-repo">atpluem/formula1</span></div></figure>
+          <div class="project-body"><span class="project-name">Formula 1 data ingestion (Azure Databricks course)</span><span class="mono teal xs">Data engineering</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/dscapstone" target="_blank" rel="noopener" data-cat="Data science" data-i="11">
+          <figure class="project-fig"><div class="cover" aria-hidden="true"><span class="cover-mono">IA</span><span class="cover-repo">atpluem/dscapstone</span></div></figure>
+          <div class="project-body"><span class="project-name">IBM Applied Data Science Capstone</span><span class="mono teal xs">Data science</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/dstools" target="_blank" rel="noopener" data-cat="Data science" data-i="12">
+          <figure class="project-fig"><div class="cover" aria-hidden="true"><span class="cover-mono">DS</span><span class="cover-repo">atpluem/dstools</span></div></figure>
+          <div class="project-body"><span class="project-name">Data science ecosystem</span><span class="mono teal xs">Data science</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/translator_EN-TH" target="_blank" rel="noopener" data-cat="Data science" data-i="13">
+          <figure class="project-fig"><div class="cover" aria-hidden="true"><span class="cover-mono">ET</span><span class="cover-repo">atpluem/translator_EN-TH</span></div></figure>
+          <div class="project-body"><span class="project-name">EN–TH translator (Transformer)</span><span class="mono teal xs">Data science</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/product-comparison" target="_blank" rel="noopener" data-cat="Data science" data-i="14">
+          <figure class="project-fig"><div class="cover" aria-hidden="true"><span class="cover-mono">PC</span><span class="cover-repo">atpluem/product-comparison</span></div></figure>
+          <div class="project-body"><span class="project-name">Product comparison</span><span class="mono teal xs">Data science</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/dating-app" target="_blank" rel="noopener" data-cat="Web development" data-i="15">
+          <figure class="project-fig"><div class="cover" aria-hidden="true"><span class="cover-mono">DA</span><span class="cover-repo">atpluem/dating-app</span></div></figure>
+          <div class="project-body"><span class="project-name">Dating app</span><span class="mono teal xs">Web development</span></div>
+        </a>
+        <a class="card project lift" href="https://github.com/atpluem/parliament-meeting-api" target="_blank" rel="noopener" data-cat="Web development" data-i="16">
+          <figure class="project-fig"><div class="cover" aria-hidden="true"><span class="cover-mono">PM</span><span class="cover-repo">atpluem/parliament-meeting-api</span></div></figure>
+          <div class="project-body"><span class="project-name">Parliament meeting API</span><span class="mono teal xs">Web development</span></div>
+        </a>
+      </div>
+      <button class="btn more" data-more data-first="8">Show all</button>
+    </section>
 
-    </div>
+    <section id="certs" class="container section">
+      <div class="section-head">
+        <div><p class="kicker">05 / certificates</p><h2>Certificates &amp; courses</h2></div>
+      </div>
+      <div class="certs">
+        <a class="card cert lift" href="https://www.coursera.org/account/accomplishments/professional-cert/TY93D9DR6FC9" target="_blank" rel="noopener">
+          <span class="mono amber xs">COURSERA · GOOGLE</span>
+          <span class="cert-name">Google Advanced Data Analytics</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card cert lift" href="https://www.coursera.org/account/accomplishments/professional-cert/SR2X8CLFGWLN" target="_blank" rel="noopener">
+          <span class="mono amber xs">COURSERA · IBM</span>
+          <span class="cert-name">IBM Data Science</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card cert lift" href="https://www.coursera.org/account/accomplishments/verify/DNTF9G4G4PR6" target="_blank" rel="noopener">
+          <span class="mono amber xs">COURSERA</span>
+          <span class="cert-name">Introduction to Big Data</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card cert lift" href="https://www.coursera.org/account/accomplishments/verify/6NQ4ULBCMWRM" target="_blank" rel="noopener">
+          <span class="mono amber xs">COURSERA</span>
+          <span class="cert-name">Neural Networks and Deep Learning</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card cert lift" href="https://www.udemy.com/certificate/UC-42908fd0-efa0-49ad-9c44-607a329f7d96/" target="_blank" rel="noopener">
+          <span class="mono amber xs">UDEMY</span>
+          <span class="cert-name">Azure Databricks &amp; Spark for Data Engineers: Hands-on Project</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card cert lift" href="https://www.udemy.com/certificate/UC-1eff2f10-7143-41fc-addf-fa1a17a5a29c/" target="_blank" rel="noopener">
+          <span class="mono amber xs">UDEMY</span>
+          <span class="cert-name">AWS Certified Data Engineer Associate 2027 – Hands On!</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card cert lift" href="https://www.udemy.com/certificate/UC-95039d14-f04f-4e4f-b68f-c25a928fa77f/" target="_blank" rel="noopener">
+          <span class="mono amber xs">UDEMY</span>
+          <span class="cert-name">Ultimate AWS Certified Solutions Architect Associate 2027</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card cert lift" href="https://www.udemy.com/certificate/UC-dfdba030-a3c7-4c6f-833b-8c9a2b6ccc8d/" target="_blank" rel="noopener">
+          <span class="mono amber xs">UDEMY</span>
+          <span class="cert-name">Taming Big Data with Apache Spark and Python – Hands On!</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="card cert lift" href="https://www.udemy.com/certificate/UC-34b52d7d-78b4-4343-8334-5a6289c200d4/" target="_blank" rel="noopener">
+          <span class="mono amber xs">UDEMY</span>
+          <span class="cert-name">Machine Learning, Data Science and Deep Learning with Python</span>
+          <span class="muted small">View certificate <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+    </section>
 
+    <section id="contact" class="container section">
+      <div class="card contact">
+        <div>
+          <h2>Let's build something together</h2>
+          <p class="muted-2">Happy to talk software engineering, data pipelines, geospatial analysis or research collaboration.</p>
+        </div>
+        <div class="actions">
+          <a href="mailto:athispat.p@gmail.com" class="btn btn-primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>athispat.p@gmail.com</a>
+          <a href="https://www.linkedin.com/in/athispat-p/" class="btn" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+          <a href="https://github.com/atpluem" class="btn" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer class="container footer">
+    <span class="mono">© <span data-year>2026</span> Athispat Phongampai</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 
-
-
-
-
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <script src="./assets/js/script.js" defer></script>
 </body>
-
 </html>

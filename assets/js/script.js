@@ -1,159 +1,234 @@
 'use strict';
 
+(function () {
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SVG = 'http://www.w3.org/2000/svg';
 
+  const year = $('[data-year]');
+  if (year) year.textContent = new Date().getFullYear();
 
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
+  /* ---------- nav: progress bar + active section ---------- */
+  const bar = $('[data-progress]');
+  const navLinks = $$('[data-nav]');
+  const sections = navLinks.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
 
+  function onScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
 
+    const headerH = $('.site-header').offsetHeight;
+    let current = null;
+    sections.forEach((s) => { if (s.getBoundingClientRect().top - headerH - 40 <= 0) current = s.id; });
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) current = sections[sections.length - 1].id;
+    navLinks.forEach((a) => {
+      const on = a.dataset.nav === current;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
 
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+  // keep the active link visible in the horizontally scrolling nav on phones
+  navLinks.forEach((a) => a.addEventListener('click', () => a.scrollIntoView({ block: 'nearest', inline: 'center' })));
 
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
+  /* ---------- hero: two diagrams with autoplay ---------- */
+  const hero = $('[data-hero]');
+  if (hero) {
+    const tabs = $$('[data-mode]', hero);
+    const panels = { dev: $('[data-panel="dev"]', hero), de: $('[data-panel="de"]', hero) };
+    const caption = $('[data-hero-caption]', hero);
+    const autoLabel = $('[data-auto-label]', hero);
+    const devNodes = $$('[data-dev]', hero);
+    const deOut = $$('.node-out', hero);
+    const deSrc = $$('[data-src-node]', hero);
+    const state = { mode: 'dev', dev: 0, de: 0, hold: false };
 
-
-
-// testimonials variables
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-// modal variable
-const modalImg = document.querySelector("[data-modal-img]");
-const modalTitle = document.querySelector("[data-modal-title]");
-const modalText = document.querySelector("[data-modal-text]");
-
-// modal toggle function
-const testimonialsModalFunc = function () {
-  modalContainer.classList.toggle("active");
-  overlay.classList.toggle("active");
-}
-
-// add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
-
-  testimonialsItem[i].addEventListener("click", function () {
-
-    modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-    modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-    modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-    modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
-
-    testimonialsModalFunc();
-
-  });
-
-}
-
-// add click event to modal close button
-modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-overlay.addEventListener("click", testimonialsModalFunc);
-
-
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-select.addEventListener("click", function () { elementToggleFunc(this); });
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-
-  });
-}
-
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
+    function render() {
+      tabs.forEach((t) => {
+        const on = t.dataset.mode === state.mode;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.dev.hidden = state.mode !== 'dev';
+      panels.de.hidden = state.mode !== 'de';
+      if (state.mode === 'dev') {
+        devNodes.forEach((n, i) => n.classList.toggle('is-on', i === state.dev));
+        caption.textContent = devNodes[state.dev].dataset.caption;
+      } else {
+        const out = deOut[state.de];
+        const src = out.dataset.srcOf;
+        deOut.forEach((n, i) => n.classList.toggle('is-on', i === state.de));
+        deSrc.forEach((n) => n.classList.toggle('is-on', n.dataset.srcNode === src));
+        $$('[data-src]', panels.de).forEach((p) => p.classList.toggle('is-on', p.dataset.src === src));
+        $$('[data-out]', panels.de).forEach((p) => p.classList.toggle('is-on', Number(p.dataset.out) === state.de));
+        caption.textContent = out.dataset.caption;
+      }
+      autoLabel.textContent = reduceMotion ? 'hover or tap to explore'
+        : state.hold ? 'paused · move away to resume' : 'auto-playing · hover to explore';
     }
 
+    function hold(fn) { state.hold = true; fn(); render(); }
+
+    tabs.forEach((t) => t.addEventListener('click', () => hold(() => { state.mode = t.dataset.mode; state.dev = 0; state.de = 0; })));
+    devNodes.forEach((n, i) => {
+      const pick = () => hold(() => { state.mode = 'dev'; state.dev = i; });
+      n.addEventListener('mouseenter', pick); n.addEventListener('focus', pick); n.addEventListener('click', pick);
+    });
+    $$('[data-de]', hero).forEach((n) => {
+      const pick = () => hold(() => { state.mode = 'de'; state.de = Number(n.dataset.de); });
+      n.addEventListener('mouseenter', pick); n.addEventListener('focus', pick); n.addEventListener('click', pick);
+    });
+    Object.values(panels).forEach((p) => p.addEventListener('mouseleave', () => { state.hold = false; render(); }));
+
+    if (!reduceMotion) {
+      setInterval(() => {
+        if (state.hold || document.hidden) return;
+        if (state.mode === 'dev') {
+          if (state.dev === devNodes.length - 1) { state.mode = 'de'; state.de = 0; } else state.dev++;
+        } else {
+          if (state.de === deOut.length - 1) { state.mode = 'dev'; state.dev = 0; } else state.de++;
+        }
+        render();
+      }, 2400);
+    }
+    render();
   }
 
-}
+  /* ---------- timeline ---------- */
+  const tlItems = $$('.tl-item');
+  const tlPanel = $('[data-tl-panel]');
+  function selectRole(item) {
+    tlItems.forEach((it) => {
+      const on = it === item;
+      it.classList.toggle('is-on', on);
+      $('.tl-btn', it).setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    if (tlPanel && item) tlPanel.innerHTML = $('.tl-body', item).innerHTML;
+  }
+  tlItems.forEach((it) => {
+    const btn = $('.tl-btn', it);
+    btn.addEventListener('click', () => selectRole(it));
+    btn.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches && window.innerWidth > 860) selectRole(it); });
+  });
+  $$('[data-rfilter]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.rfilter;
+    $$('[data-rfilter]').forEach((x) => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    let first = null;
+    tlItems.forEach((it) => {
+      const show = f === 'all' || it.dataset.kind === f;
+      it.hidden = !show;
+      if (show && !first) first = it;
+    });
+    selectRole(first);
+  }));
+  if (tlItems.length) selectRole(tlItems[0]);
 
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
+  /* ---------- research pipeline stages ---------- */
+  const stages = $$('[data-stage]');
+  const stageName = $('[data-stage-name]');
+  const stageDesc = $('[data-stage-desc]');
+  stages.forEach((s) => {
+    const pick = () => {
+      stages.forEach((x) => x.classList.toggle('is-on', x === s));
+      stageName.textContent = s.dataset.name;
+      stageDesc.textContent = s.dataset.desc;
+    };
+    s.addEventListener('mouseenter', pick); s.addEventListener('focus', pick); s.addEventListener('click', pick);
   });
 
-}
+  /* ---------- stack layers ---------- */
+  const layers = $$('[data-layer]');
+  layers.forEach((l) => l.addEventListener('mouseenter', () => layers.forEach((x) => x.classList.toggle('is-on', x === l))));
 
-
-
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
+  /* ---------- map-matching demo ---------- */
+  const map = $('[data-map]');
+  if (map) {
+    const ROADS = [
+      [[20, 330], [140, 300], [260, 250], [360, 230], [470, 170], [580, 110]],
+      [[60, 50], [150, 130], [260, 250], [330, 330], [400, 390]],
+      [[360, 230], [420, 300], [520, 330], [590, 345]],
+      [[150, 130], [300, 105], [470, 170]]
+    ];
+    const RAW = [[48, 306], [95, 330], [132, 282], [180, 300], [214, 244], [262, 272], [300, 224], [352, 252], [398, 210], [436, 196], [486, 148], [532, 152], [566, 100]];
+    const snap = (x, y) => {
+      let best = { d: Infinity, x: x, y: y };
+      ROADS.forEach((r) => {
+        for (let i = 0; i < r.length - 1; i++) {
+          const [ax, ay] = r[i], [bx, by] = r[i + 1];
+          const dx = bx - ax, dy = by - ay;
+          const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+          const px = ax + t * dx, py = ay + t * dy, d = Math.hypot(x - px, y - py);
+          if (d < best.d) best = { d: d, x: px, y: py };
+        }
+      });
+      return best;
+    };
+    const g = $('[data-points]', map);
+    const pts = RAW.map(([x, y]) => {
+      const c = document.createElementNS(SVG, 'circle');
+      c.setAttribute('class', 'pt'); c.setAttribute('r', '6');
+      c.setAttribute('cx', x); c.setAttribute('cy', y);
+      g.appendChild(c);
+      return { c: c, raw: [x, y], snap: snap(x, y) };
+    });
+    function setMode(matched) {
+      map.classList.toggle('is-matched', matched);
+      pts.forEach((p) => {
+        p.c.setAttribute('cx', matched ? p.snap.x : p.raw[0]);
+        p.c.setAttribute('cy', matched ? p.snap.y : p.raw[1]);
+        p.c.style.cx = (matched ? p.snap.x : p.raw[0]) + 'px';
+        p.c.style.cy = (matched ? p.snap.y : p.raw[1]) + 'px';
+      });
+      $$('[data-demo]').forEach((b) => { const on = (b.dataset.demo === 'matched') === matched; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     }
+    $$('[data-demo]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.demo === 'matched')));
 
-  });
-}
+    const probe = $('[data-probe]', map);
+    const line = $('[data-probe-line]', map), raw = $('[data-probe-raw]', map), sn = $('[data-probe-snap]', map), label = $('[data-probe-label]', map);
+    map.addEventListener('pointermove', (ev) => {
+      const r = map.getBoundingClientRect();
+      const x = (ev.clientX - r.left) / r.width * 600, y = (ev.clientY - r.top) / r.height * 400;
+      const s = snap(x, y);
+      probe.hidden = false;
+      line.setAttribute('x1', x); line.setAttribute('y1', y); line.setAttribute('x2', s.x); line.setAttribute('y2', s.y);
+      raw.setAttribute('cx', x); raw.setAttribute('cy', y);
+      sn.setAttribute('cx', s.x); sn.setAttribute('cy', s.y);
+      label.setAttribute('x', Math.min(x + 12, 470)); label.setAttribute('y', Math.max(y - 14, 20));
+      label.textContent = 'error ' + Math.round(s.d * 2) + ' m';
+    });
+    map.addEventListener('pointerleave', () => { probe.hidden = true; });
+    setMode(false);
+  }
 
-
-
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
-
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
-
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
-      }
+  /* ---------- projects: filter + show more ---------- */
+  const cards = $$('.project');
+  const pills = $$('[data-filter]');
+  const more = $('[data-more]');
+  const firstN = more ? Number(more.dataset.first) : 8;
+  const proj = { filter: 'All', all: false };
+  function renderProjects() {
+    const match = cards.filter((c) => proj.filter === 'All' || c.dataset.cat === proj.filter);
+    cards.forEach((c) => { c.hidden = true; });
+    match.forEach((c, i) => { c.hidden = !proj.all && i >= firstN; });
+    if (more) {
+      more.hidden = match.length <= firstN;
+      more.textContent = proj.all ? 'Show fewer' : 'Show all ' + match.length + ' projects';
     }
-
+  }
+  pills.forEach((p) => p.addEventListener('click', () => {
+    proj.filter = p.dataset.filter;
+    pills.forEach((x) => { const on = x === p; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    renderProjects();
+  }));
+  if (more) more.addEventListener('click', () => {
+    proj.all = !proj.all;
+    renderProjects();
+    if (!proj.all) document.getElementById('work').scrollIntoView();
   });
-}
+  renderProjects();
+})();
