@@ -75,7 +75,8 @@
 
     function hold(fn) { state.hold = true; fn(); render(); }
 
-    tabs.forEach((t) => t.addEventListener('click', () => hold(() => { state.mode = t.dataset.mode; state.dev = 0; state.de = 0; })));
+    // switching tabs keeps autoplay running inside the chosen tab
+    tabs.forEach((t) => t.addEventListener('click', () => { state.mode = t.dataset.mode; state.dev = 0; state.de = 0; state.hold = false; render(); }));
     devNodes.forEach((n, i) => {
       const pick = () => hold(() => { state.mode = 'dev'; state.dev = i; });
       n.addEventListener('mouseenter', pick); n.addEventListener('focus', pick); n.addEventListener('click', pick);
@@ -84,16 +85,15 @@
       const pick = () => hold(() => { state.mode = 'de'; state.de = Number(n.dataset.de); });
       n.addEventListener('mouseenter', pick); n.addEventListener('focus', pick); n.addEventListener('click', pick);
     });
-    Object.values(panels).forEach((p) => p.addEventListener('mouseleave', () => { state.hold = false; render(); }));
+    const release = () => { state.hold = false; render(); };
+    hero.addEventListener('mouseleave', release);
+    hero.addEventListener('focusout', (ev) => { if (!hero.contains(ev.relatedTarget)) release(); });
 
     if (!reduceMotion) {
       setInterval(() => {
         if (state.hold || document.hidden) return;
-        if (state.mode === 'dev') {
-          if (state.dev === devNodes.length - 1) { state.mode = 'de'; state.de = 0; } else state.dev++;
-        } else {
-          if (state.de === deOut.length - 1) { state.mode = 'dev'; state.dev = 0; } else state.de++;
-        }
+        if (state.mode === 'dev') state.dev = (state.dev + 1) % devNodes.length;
+        else state.de = (state.de + 1) % deOut.length;
         render();
       }, 2400);
     }
@@ -156,9 +156,9 @@
       [[150, 130], [300, 105], [470, 170]]
     ];
     const RAW = [[48, 306], [95, 330], [132, 282], [180, 300], [214, 244], [262, 272], [300, 224], [352, 252], [398, 210], [436, 196], [486, 148], [532, 152], [566, 100]];
-    const snap = (x, y) => {
+    const snap = (x, y, roads) => {
       let best = { d: Infinity, x: x, y: y };
-      ROADS.forEach((r) => {
+      (roads || ROADS).forEach((r) => {
         for (let i = 0; i < r.length - 1; i++) {
           const [ax, ay] = r[i], [bx, by] = r[i + 1];
           const dx = bx - ax, dy = by - ay;
@@ -175,7 +175,8 @@
       c.setAttribute('class', 'pt'); c.setAttribute('r', '6');
       c.setAttribute('cx', x); c.setAttribute('cy', y);
       g.appendChild(c);
-      return { c: c, raw: [x, y], snap: snap(x, y) };
+      // the whole trace is matched to one consistent route (as an HMM would), not point by point
+      return { c: c, raw: [x, y], snap: snap(x, y, [ROADS[0]]) };
     });
     function setMode(matched) {
       map.classList.toggle('is-matched', matched);
