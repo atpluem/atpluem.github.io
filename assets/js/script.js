@@ -54,8 +54,9 @@
         t.classList.toggle('is-on', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      panels.dev.hidden = state.mode !== 'dev';
-      panels.de.hidden = state.mode !== 'de';
+      // SVG elements have no .hidden property, so toggle the attribute itself
+      panels.dev.toggleAttribute('hidden', state.mode !== 'dev');
+      panels.de.toggleAttribute('hidden', state.mode !== 'de');
       if (state.mode === 'dev') {
         devNodes.forEach((n, i) => n.classList.toggle('is-on', i === state.dev));
         caption.textContent = devNodes[state.dev].dataset.caption;
@@ -194,14 +195,14 @@
       const r = map.getBoundingClientRect();
       const x = (ev.clientX - r.left) / r.width * 600, y = (ev.clientY - r.top) / r.height * 400;
       const s = snap(x, y);
-      probe.hidden = false;
+      probe.removeAttribute('hidden');
       line.setAttribute('x1', x); line.setAttribute('y1', y); line.setAttribute('x2', s.x); line.setAttribute('y2', s.y);
       raw.setAttribute('cx', x); raw.setAttribute('cy', y);
       sn.setAttribute('cx', s.x); sn.setAttribute('cy', s.y);
       label.setAttribute('x', Math.min(x + 12, 470)); label.setAttribute('y', Math.max(y - 14, 20));
       label.textContent = 'error ' + Math.round(s.d * 2) + ' m';
     });
-    map.addEventListener('pointerleave', () => { probe.hidden = true; });
+    map.addEventListener('pointerleave', () => { probe.setAttribute('hidden', ''); });
     setMode(false);
   }
 
